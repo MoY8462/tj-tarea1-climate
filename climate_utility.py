@@ -16,7 +16,7 @@ class ClimateUtilityFunction:
         return 1 - T / T_max
     
     def utility(self, city, others, E_max, T_max):
-        """U = α[B_i + B_-i] - β[C_i + C_-i] - γ[R_i + R_-i]"""
+        """U = αB_i(s_i, s_-i) - βC_i(s_i, s_-i) - γ[R_i]"""
         B_i = self.benefit(city['E'], E_max, city['Coop'])
         B_otros = self.benefit(others['E'], E_max, others['Coop'])
         
@@ -25,6 +25,6 @@ class ClimateUtilityFunction:
         
         beneficio = self.alpha * (B_i + B_otros)
         costo = self.beta * (C_i + C_otros)
-        riesgo = self.gamma * (city['R'] + others['R'])
+        riesgo = self.gamma * city['R']  # Solo R_i según ecuación (2)
         
         return beneficio - costo - riesgo
